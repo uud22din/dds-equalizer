@@ -56,8 +56,8 @@ object EqEngine {
         val effect = dp ?: return
         try {
             effect.enabled = enabled
-            effect.setInputGainByChannelIndex(0, preampDb - max(0f, balance) * 24f)
-            effect.setInputGainByChannelIndex(1, preampDb - max(0f, -balance) * 24f)
+            effect.setInputGainbyChannelIndex(0, preampDb - max(0f, balance) * 24f)
+            effect.setInputGainbyChannelIndex(1, preampDb - max(0f, -balance) * 24f)
             for (i in FREQS_32.indices) {
                 val cutoff = if (i < FREQS_32.lastIndex) (FREQS_32[i] + FREQS_32[i + 1]) / 2f else 20000f
                 effect.setPreEqBandAllChannelsTo(i, DynamicsProcessing.EqBand(true, cutoff, bandGains[i]))
